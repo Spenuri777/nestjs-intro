@@ -1,0 +1,34 @@
+### Variables
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+# The basic reqest
+{{baseUrl}}
+
+# Get all tasks
+GET {{baseUrl}}/tasks
+
+# Get one task
+GET {{baseUrl}}/tasks/123
+
+### Create new task
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+    "title": "Learn NestJS",
+    "description": "Complete the NestJS course",
+    "status": "OPEN"
+}
+
+### Update existing task status
+PATCH {{baseUrl}}/tasks/064cf0c9-7b66-4df3-807b-1ff846861a82/status
+Content-Type: {{contentType}}
+
+{
+    "status": "DONE"
+}
+
+### Delete task
+DELETE {{baseUrl}}/tasks/1ac8999b-fc78-4bf8-af8e-6acf6dbc829f
